@@ -1,0 +1,71 @@
+// SASS Mixin - Required for project
+@mixin fade-animation($duration: 0.35s, $easing: ease-out) {
+  animation: fadePop $duration $easing;
+}
+
+@mixin card-shadow($depth: 1) {
+  @if $depth == 1 {
+    box-shadow: 0 25px 45px rgba(0, 0, 0, 0.4), inset 0 1px 2px rgba(255, 255, 255, 0.3);
+  } @else {
+    box-shadow: 0 8px 18px rgba(0, 0, 0, 0.1);
+  }
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  user-select: none;
+}
+
+body {
+  background: linear-gradient(145deg, #1a2a3a 0%, #0f1a24 100%);
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-family: 'Poppins', 'Segoe UI', system-ui, sans-serif;
+  padding: 1.5rem;
+}
+
+.game-container {
+  max-width: 800px;
+  width: 100%;
+  background: rgba(255, 248, 225, 0.95);
+  backdrop-filter: blur(2px);
+  border-radius: 3rem;
+  @include card-shadow(1);
+  overflow: hidden;
+}
+
+.game-header {
+  background: #2c3e2f;
+  padding: 1.2rem;
+  text-align: center;
+  color: #f9e7c2;
+  border-bottom: 4px solid #e6b422;
+  
+  h1 {
+    font-weight: 700;
+    font-size: 2rem;
+    text-shadow: 3px 3px 0 #1e2a1c;
+  }
+}
+
+.hangman-img {
+  width: 220px;
+  height: 220px;
+  object-fit: contain;
+}
+
+.img-fade {
+  @include fade-animation;
+}
+
+@keyframes fadePop {
+  0% { opacity: 0.4; transform: scale(0.96); }
+  100% { opacity: 1; transform: scale(1); }
+}
+
+// Rest of your SCSS styles...
+// (include all other styles from the CSS above)
